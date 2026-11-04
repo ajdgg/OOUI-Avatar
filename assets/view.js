@@ -123,9 +123,10 @@ const init = (Toolset) => {
     }
 
     // 查询
-    queryInputBox.addEventListener('submit', (e) => { 
+    queryInputBox.addEventListener('submit', (e) => {
         e.preventDefault();
         q(Toolset.getQueryInputValue());
+        Toolset.displayTheDeleteAvatarButton();
         hideMenu();
     });
 

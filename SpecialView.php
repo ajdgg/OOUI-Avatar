@@ -70,7 +70,8 @@ class SpecialView extends \SpecialPage {
 		
 
 		// If current task is delete and user is not allowed
-		$canDoAdmin = MediaWikiServices::getInstance()->getPermissionManager()->userHasRight($this->getUser(), 'avataradmin');
+		$iMyself = $userObj ? $this->getUser()->getName() === $userObj->getName() : false;
+		$canDoAdmin = MediaWikiServices::getInstance()->getPermissionManager()->userHasRight($this->getUser(), 'avataradmin') ? true : $iMyself;
 		if ($opt->getValue('delete')) {
 			header( 'Content-Type: application/json' );
 			$out = $this->getOutput();
@@ -102,17 +103,17 @@ class SpecialView extends \SpecialPage {
 		$this->getOutput()->addModules('ext.avatar.viewapp');
 
 		if (!$opt->getValue('delete')) {
-			$this -> showInterface($user, $users, $canDoAdmin, $haveAvatar, $userObj, $userExists);
+			$this -> showInterface($user, $users, $haveAvatar, $userObj, $userExists);
 		}
 	}
 
-	private function showInterface($user, $users, $canDoAdmin, $haveAvatar, $userObj, $userExists) {
+	private function showInterface($user, $users, $haveAvatar, $userObj, $userExists) {
 		global $wgScriptPath;
 		global $wgDefaultAvatar;
 		global $wgMenuOption;
 		$this->getOutput()->addJsConfigVars('wgDefaultAvatar', $wgDefaultAvatar);
 		$this->getOutput()->addJsConfigVars('wgMenuOption', $wgMenuOption);
-		$this->showForm($users, $canDoAdmin, $haveAvatar);
+		$this->showForm();
 
 		$state = 'no_avatar';
 		if (!$userObj) {
@@ -146,7 +147,7 @@ class SpecialView extends \SpecialPage {
 		');
 	}
 
-	private function showForm($users, $canDoAdmin, $haveAvatar) {
+	private function showForm() {
 		$this->getOutput()->addHTML('<div id="SpecialViewApp"></div>');
 	}
 }

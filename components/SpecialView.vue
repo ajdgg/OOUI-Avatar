@@ -24,12 +24,13 @@ module.exports = exports = {
             dialogShow: false,
             deleteInfoInput: '',
             deleteFun: null,
-            MenuOption: mw.config.get('wgMenuOption')
+            MenuOption: mw.config.get('wgMenuOption'),
+            isAvataradmin: null
         }
     },
     async mounted() {
-        const isAvataradmin = await mw.user.getRights()
-        this.deleteBtnShow = isAvataradmin.includes('avataradmin');
+        this.isAvataradmin = await mw.user.getRights()
+        this.deleteBtnShow = this.isAvataradmin.includes('avataradmin') ? true : this.user == mw.user.getName();
         this.deleteFun = view(this.Toolset());
     },
     methods: {
@@ -43,6 +44,7 @@ module.exports = exports = {
                 changesDeleteBtnDisabled: this.changesDeleteBtnDisabled,
                 controlDialogShow: this.controlDialogShow,
                 getDeleteInfoInputValue: this.getDeleteInfoInputValue,
+                displayTheDeleteAvatarButton: this.displayTheDeleteAvatarButton,
 			}
 		},
 		setMsgBoxType( msgboxtype ) {
@@ -58,7 +60,7 @@ module.exports = exports = {
             this.user = value;
         },
         getQueryInputValue() {
-            return this.user;
+            return this.user.charAt(0).toUpperCase() + this.user.slice(1);
         },
         changesDeleteBtnDisabled( status ) {
             if ( this.deleteBtnDisabled !== status ) this.deleteBtnDisabled = status;
@@ -68,6 +70,9 @@ module.exports = exports = {
         },
         getDeleteInfoInputValue() {
             return this.deleteInfoInput;
+        },
+        displayTheDeleteAvatarButton() {
+            this.deleteBtnShow = this.isAvataradmin.includes('avataradmin') ? true : this.getQueryInputValue() === mw.user.getName();
         },
         k() {
             console.log('dismissed');
