@@ -1,9 +1,9 @@
 <script>
 const { CdxButton, CdxSearchInput, CdxMessage, CdxDialog, CdxTextInput, CdxField } = require( '../codex.js' );
 
-const view = require("ext.avatar.view");
+const view = require("../assets/view.js");
 
-module.exports = exports = {
+module.exports = {
     name: 'SpecialView',
     components: { 
         CdxButton,
@@ -20,7 +20,7 @@ module.exports = exports = {
 			msgShow: false,
             deleteBtnShow: false,
             deleteBtnDisabled: false,
-            user: '123',
+            user: 'username',
             dialogShow: false,
             deleteInfoInput: '',
             deleteFun: null,

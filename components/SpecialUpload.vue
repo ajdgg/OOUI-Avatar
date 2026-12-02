@@ -1,10 +1,9 @@
 <script>
 const { CdxButton, CdxIcon, CdxMessage } = require( '../codex.js' );
 const icons = require( './icons.json');
+const upload = require("../assets/upload.js");
 
-const upload = require("ext.avatar.upload");
-
-module.exports = exports = {
+module.exports = {
     name: 'SpecialUpload',
     components: { 
         CdxButton,
@@ -55,13 +54,12 @@ module.exports = exports = {
 			if ( this.msgShow !== msgboxshow ) this.msgShow = msgboxshow;
 		}
 	}
-}
+};
 </script>
 
 <template>
 	<Teleport to="#msg">
 		<cdx-message :type="msgType" v-if="msgShow">{{ msgText }}</cdx-message>
-		<cdx-message type="warning" v-if="mw.config.get('wgUserAvatarPreferences')">{{ $i18n('external-avatar-warning').text() }}</cdx-message>
 	</Teleport>
     <div id="avatar-presentation-region">
         <cdx-button  id="upload-avatar-btn">

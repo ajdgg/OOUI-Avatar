@@ -1,5 +1,5 @@
 // Some fields
-const CropBox = require("ext.avatar.canvas");
+const CropBox = require("./canvas.js");
 
 const init = (Toolset) => {
     'use strict';

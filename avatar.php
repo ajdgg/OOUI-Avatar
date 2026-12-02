@@ -1,4 +1,6 @@
 <?php
+
+use MediaWiki\PHPVersionCheck;
 // For some configurations, extensions are symbolic linked
 // This is the workaround for ../..
 $dir = dirname(dirname(dirname($_SERVER['SCRIPT_FILENAME'])));
@@ -9,7 +11,7 @@ chdir($dir);
 
 // Start up MediaWiki
 require_once 'includes/PHPVersionCheck.php';
-wfEntryPointCheck('avatar.php');
+(new PHPVersionCheck())->run();
 
 require 'includes/WebStart.php';
 
@@ -27,11 +29,9 @@ if (isset($query['user'])) {
 		$res = $wgDefaultAvatarRes;
 	}
 
-	$expanded_avatar = isset($query['expanded_avatar']) ? $query['expanded_avatar'] : false;
-
 	$user = User::newFromName($username);
 	if ($user) {
-		$path = \Avatar\Avatars::getAvatar($user, $res, $expanded_avatar);
+		$path = \Avatar\Avatars::getAvatar($user, $res);
 	}
 }
 
@@ -121,9 +121,6 @@ default:
 	$response->header('Location: ' . $wgAvatarUploadPath . $path);
 	break;
 }
-
-// $mediawiki = new MediaWiki();
-// $mediawiki->doPostOutputShutdown();
 
 $mediawiki = new MediaWiki();
 $mediawiki->doPostOutputShutdown();

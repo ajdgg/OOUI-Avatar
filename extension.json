@@ -6,7 +6,7 @@
 	],
 	"url": "https://github.com/ajdgg/OOJS-MW-Avatar",
 	"descriptionmsg": "avatar_desc",
-	"version": "1.0.4",
+	"version": "1.1.0",
 	"license-name": "BSD-2-Clause",
 	"type": "specialpage",
 	"ExtensionMessagesFiles": {
@@ -19,7 +19,7 @@
 	},
 	"Hooks": {
 		"GetPreferences": "Avatar\\Hooks::onGetPreferences",
-		"BaseTemplateToolbox": "Avatar\\Hooks::onBaseTemplateToolbox",
+		"SkinBuildSidebar": "Avatar\\Hooks::onSkinBuildSidebar",
 		"SidebarBeforeOutput": "Avatar\\Hooks::onSidebarBeforeOutput",
 		"ParserFirstCallInit": "Avatar\\AvatarHooks::onParserFirstCallInit",
 		"BeforePageDisplay": "Avatar\\Hooks::onBeforePageDisplay"
@@ -29,23 +29,6 @@
 	],
 	"ResourceModules": {
 		"ext.avatar.upload": {
-			"dependencies": [
-				"ext.avatar.canvas"
-			],
-			"scripts":[
-				"assets/upload.js"
-			],
-			"styles":[
-				"assets/upload.css"
-			],
-			"messages": [
-				"avatar-invalid",
-				"avatar-toosmall",
-				"uploadavatar-nofile",
-				"uploadavatar-hint"
-			]
-		},
-		"ext.avatar.uploadapp": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexComponents": [
 				"CdxButton",
@@ -54,6 +37,8 @@
 			],
 			"packageFiles":[
 				"assets/SpecialUploadInit.js",
+				"assets/canvas.js",
+				"assets/upload.js",
 				"components/SpecialUpload.vue",
 				{
 					"name": "components/icons.json",
@@ -63,34 +48,25 @@
 					]
 				}
 			],
+			"styles":[
+				"assets/upload.css"
+			],
 			"messages": [
-				"uploadavatar-notice",
+				"avatar-invalid",
+				"avatar-toosmall",
 				"uploadavatar-nofile",
+				"uploadavatar-hint",
+				"uploadavatar-notice",
 				"action-avatarupload",
 				"preview-avatar",
 				"reselect-the-avatar",
-				"cancel-avatarupload",
-				"external-avatar-warning"
+				"cancel-avatarupload"
 			],
 			"dependencies": [
-				"vue",
-				"ext.avatar.upload"
+				"vue"
 			]
 		},
 		"ext.avatar.view": {
-			"scripts": [
-				"assets/view.js"
-			],
-			"styles": [
-				"assets/view.css"
-			],
-			"messages": [
-				"viewavatar-nouser",
-				"viewavatar-noavatar",
-				"viewavatar-avatar-preview-tips"
-			]
-		},
-		"ext.avatar.viewapp": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexComponents": [
 				"CdxButton",
@@ -102,19 +78,25 @@
 			],
 			"packageFiles":[
 				"assets/SpecialViewInit.js",
+				"assets/view.js",
 				"components/SpecialView.vue"
 			],
-			"dependencies": [
-				"vue",
-				"ext.avatar.view"
+			"styles": [
+				"assets/view.css"
 			],
 			"messages": [
+				"viewavatar-nouser",
+				"viewavatar-noavatar",
+				"viewavatar-avatar-preview-tips",
 				"viewavatar-username",
 				"viewavatar-delete-submit",
 				"viewavatar-delete-legend",
 				"viewavatar-delete-reason",
 				"cancel-avatarupload",
 				"viewavatar-delete-submit"
+			],
+			"dependencies": [
+				"vue"
 			]
 		},
 		"ext.avatar.UserLinkAvatar": {
@@ -146,10 +128,7 @@
 			"styles": [
 				"example/Gadget-UserPageTitleAvatar.css"
 			]
-		},
-		"ext.avatar.canvas": {
-            "scripts": ["assets/canvas.js"]
-        }
+		}
 	},
 	"AutoloadClasses": {
 		"Avatar\\Hooks": "Hooks.php",
@@ -206,10 +185,7 @@
 		"MenuOption": false,
 		"UserLinkAvatar": false,
 		"ShowAvatar": false,
-		"UserPageTitleAvatar": false,
-		"EnableExternalAvatar": false,
-		"ExternalProfilePicture": false,
-		"ExternalProfilePictureFun": null
+		"UserPageTitleAvatar": false
 	},
 	"manifest_version": 1
 }

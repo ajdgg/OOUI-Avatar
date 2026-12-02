@@ -2,6 +2,7 @@
 namespace Avatar;
 
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Html\FormOptions;
 
 
 class SpecialView extends \SpecialPage {
@@ -32,7 +33,7 @@ class SpecialView extends \SpecialPage {
 		$this->outputHeader();
 
 		// Parse options
-		$opt = new \MediaWiki\Html\FormOptions();
+		$opt = new FormOptions;
 		$opt->add('user', '');
 		$opt->add('delete', '');
 		$opt->add('reason', '');
@@ -70,8 +71,7 @@ class SpecialView extends \SpecialPage {
 		
 
 		// If current task is delete and user is not allowed
-		$iMyself = $userObj ? $this->getUser()->getName() === $userObj->getName() : false;
-		$canDoAdmin = MediaWikiServices::getInstance()->getPermissionManager()->userHasRight($this->getUser(), 'avataradmin') ? true : $iMyself;
+		$canDoAdmin = MediaWikiServices::getInstance()->getPermissionManager()->userHasRight($this->getUser(), 'avataradmin');
 		if ($opt->getValue('delete')) {
 			header( 'Content-Type: application/json' );
 			$out = $this->getOutput();
@@ -100,20 +100,20 @@ class SpecialView extends \SpecialPage {
 		}
 
 		$this->getOutput()->addModules(array('mediawiki.userSuggest'));
-		$this->getOutput()->addModules('ext.avatar.viewapp');
+		$this->getOutput()->addModules('ext.avatar.view');
 
 		if (!$opt->getValue('delete')) {
-			$this -> showInterface($user, $users, $haveAvatar, $userObj, $userExists);
+			$this -> showInterface($user, $users, $canDoAdmin, $haveAvatar, $userObj, $userExists);
 		}
 	}
 
-	private function showInterface($user, $users, $haveAvatar, $userObj, $userExists) {
+	private function showInterface($user, $users, $canDoAdmin, $haveAvatar, $userObj, $userExists) {
 		global $wgScriptPath;
 		global $wgDefaultAvatar;
 		global $wgMenuOption;
 		$this->getOutput()->addJsConfigVars('wgDefaultAvatar', $wgDefaultAvatar);
 		$this->getOutput()->addJsConfigVars('wgMenuOption', $wgMenuOption);
-		$this->showForm();
+		$this->showForm($users, $canDoAdmin, $haveAvatar);
 
 		$state = 'no_avatar';
 		if (!$userObj) {
@@ -147,7 +147,7 @@ class SpecialView extends \SpecialPage {
 		');
 	}
 
-	private function showForm() {
+	private function showForm($users, $canDoAdmin, $haveAvatar) {
 		$this->getOutput()->addHTML('<div id="SpecialViewApp"></div>');
 	}
 }

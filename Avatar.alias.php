@@ -25,8 +25,10 @@ $magicWords = [];
 
 $magicWords['en'] = [
     'Avatar' => [ 0, 'Avatar' ],
+	'avatar' => [ 0, 'Avatar' ],
 ];
 
 $magicWords['zh-hans'] = [
     'Avatar' => [ 0, 'Avatar' ],
+	'avatar' => [ 0, 'Avatar' ],
 ];

@@ -53,16 +53,17 @@ class OSSdispose {
      * 
      * @return S3Client
      */
+    static $s3 = null;
     public static function init() {
-        $s3 = null;
+        
         $AvatarS3Config = self::credentials();
         if (isset($AvatarS3Config['code'])) {
             throw new \Exception(wfMessage('oss-Invalid-init-param') -> text() . json_encode($AvatarS3Config['msg']));
         }
-        if(!$s3) {
-            $s3 = new S3Client($AvatarS3Config);
+        if(!static::$s3) {
+            static::$s3 = new S3Client($AvatarS3Config);
         }
-        return $s3;
+        return static::$s3;
     }
 
     /**
@@ -82,7 +83,7 @@ class OSSdispose {
      * 
      * @param string $FileBinaryData
      * @param int $userID
-     * @param string $file
+     * @param string $FileName
      * @return 
      */
     public static function submitOSS($FileBinaryData, $userID, $FileName = 'original') {
@@ -152,6 +153,13 @@ class OSSdispose {
             'Bucket' => $AvatarConfig['bucket'],
             'Prefix' => $prefix,
         ]);
+
+        if (!$objects) {
+            return [
+                'code' => 0,
+                'msg' => '',
+            ];
+        }
 
         foreach ($objects as $result) {
             foreach ($result['Contents'] as $object) {
@@ -242,7 +250,7 @@ class OSSdispose {
                 'msg' => '',
             ];
         } catch (\Aws\S3\Exception\S3Exception $e) {
-            if ($e->getStatusCode() === 404 || $s3->isNoSuchKeyException($e)) {
+            if ($e->getStatusCode() === 404) {
                 return  [
                     'code' => 2,
                     'msg' => '',
